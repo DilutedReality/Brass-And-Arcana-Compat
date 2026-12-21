@@ -1,0 +1,10 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "gg.compat.weather2fix.mixin.atmos",
+  "plugin": "gg.compat.weather2fix.MixinGate",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["SeaContactFishingMixin", "ItemEntityCatchHomingMixin", "AtmosDryPocketMixin"],
+  "client": ["AtmosCameraWaveFogMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

@@ -1,0 +1,15 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "gg.compat.weather2fix.mixin.grave",
+  "plugin": "gg.compat.weather2fix.MixinGate",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "GraveXpDeathEventsMixin",
+    "GraveXpBlockMixin",
+    "GraveShipMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

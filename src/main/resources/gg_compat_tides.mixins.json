@@ -1,0 +1,15 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "gg.compat.weather2fix.mixin.tides",
+  "plugin": "gg.compat.weather2fix.MixinGate",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "TideClockBlockMixin",
+    "AlmanacItemMixin",
+    "FetchSamplerLoadedOnlyMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

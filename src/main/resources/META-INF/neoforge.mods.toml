@@ -1,0 +1,108 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/DilutedReality/Brass-and-Arcana-Compat/issues"
+
+[[mods]]
+modId = "gg_compat_fixes"
+version = "2.7.2"
+displayName = "Brass & Arcana: Compat Fixes"
+logoFile = "logo.png"
+displayURL = "https://github.com/DilutedReality/Brass-and-Arcana-Compat"
+authors = "DilutedReality"
+description = '''
+Fixes for mods that don't work well together, made for the Brass & Arcana pack.
+Needed on the server and on every player's game. A fix for another mod only acts when that mod is installed.
+
+Crashes and errors fixed:
+- Sable: mobs and projectiles with missing collision data no longer crash the server.
+- Loconautics: right-clicking blocks works on dedicated servers again.
+- Distant Horizons + Chunky: no "Chunky is not loaded" crash when creating or loading a world.
+- PneumaticCraft's wrench on a Create belt, the Ars Elemental Rainbow Prism Lens and far-away shots with TaCZ
+  Tactical Breaching no longer close the game.
+- Create: Renxin no longer stops a dedicated server at startup.
+- Three add-on hooks written for another version of the mod they patch (TACZ-addon Gun Smith Table, Fracture Point
+  3.0.0-PT2 gun-HUD ammo count and JEI category order) are skipped instead of stopping the game (needs MixinSquared).
+- PneumaticCraft oil lakes no longer break Distant Horizons' far terrain.
+- Shoulder Surfing near Sable ships: no more thousands of error lines a minute.
+- A stopping server or world no longer hangs in "Saving worlds" while chunks are still generating.
+- GeckoLib animations with a stray word or a dangling operator play instead of being dropped (Mowzie's Mobs and others).
+- Leaving a world no longer errors when a mod asks about ladders in that moment.
+
+Gameplay fixes:
+- Create: Atmospherics: waves no longer push fishing bobbers away; items in their first 3 seconds ignore the waves;
+  a flying item heading for a nearby player with a fishing rod is steered to where that player is now; dry rooms and
+  caves below sea level are no longer treated as sea; a boat in a wave trough no longer gets underwater fog.
+- Gravestone: graves keep your full XP, and a player who dies on a Sable ship gets the grave on board, not on the
+  ground below (the same fix as dactyl's Gravestone and Sable Compatibility Patch, which takes over when installed).
+- Sable Waves' tide clock and almanac read Create: Atmospherics' tides. Its open-water check upwind of each ship only reads chunks that are already loaded, so a ship near new land no longer hangs the server.
+- WATUT on moving ships: the effects around other players glide instead of jittering.
+- Held items own their keys: while you hold an item from TaCZ, LR Tactical, TaCZ Tactical Breaching, Mekanism,
+  Mekanism Tools, ProjectE or Create Radar, a key that mod uses goes to it, not to other mods' actions on the same
+  key. Minecraft's own actions (and actions in groups named key.categories.*) keep it.
+- Iris Veil Compat 0.4.0: under shader packs, Levitite leaves out its faint ghost layers (they showed as pink shells
+  around ships). With Complementary's Colored Lighting on, Levitite casts its shadow again.
+- Create's moving parts on Sable ships stay visible under shader packs (next to Sable, Ocuwheel 1.0.2 is switched off;
+  /ocuwheel enable turns it back on until the game restarts).
+- Immersive Portals: ships finish crossing a portal; Distant Horizons no longer rebuilds far terrain near portals.
+'''
+
+[[mixins]]
+config = "gg_compat_dh.mixins.json"
+
+[[mixins]]
+config = "gg_compat_dhportal.mixins.json"
+
+[[mixins]]
+config = "gg_compat_tides.mixins.json"
+
+[[mixins]]
+config = "gg_compat_grave.mixins.json"
+
+[[mixins]]
+config = "gg_compat_loco.mixins.json"
+
+[[mixins]]
+config = "gg_compat_sable.mixins.json"
+
+[[mixins]]
+config = "gg_compat_atmos.mixins.json"
+
+[[mixins]]
+config = "gg_compat_watut.mixins.json"
+
+[[mixins]]
+config = "gg_compat_server.mixins.json"
+
+[[mixins]]
+config = "gg_compat_gecko.mixins.json"
+
+[[mixins]]
+config = "gg_compat_keys.mixins.json"
+
+[[dependencies.gg_compat_fixes]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.gg_compat_fixes]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.gg_compat_fixes]]
+modId = "distanthorizons"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[mixins]]
+config = "gg_compat_addons.mixins.json"
+
+[[mixins]]
+config = "gg_compat_irisveil.mixins.json"

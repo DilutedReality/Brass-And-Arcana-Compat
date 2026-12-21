@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "gg.compat.weather2fix.mixin.loco",
+  "plugin": "gg.compat.weather2fix.MixinGate",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "HoseLinkWrenchServerFixMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

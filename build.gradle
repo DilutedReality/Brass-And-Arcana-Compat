@@ -1,0 +1,118 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    // Output: build/libs/gg-compat-fixes-1.21.1-<version>.jar
+    archivesName = 'gg-compat-fixes-1.21.1'
+}
+
+// Minecraft 1.21.1 runs on Java 21
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    // Minecraft 1.21.1 with Mojang's names, plus NeoForge and the libraries it ships
+    // (Mixin, ASM, JOML, SLF4J, Netty, fastutil)
+    version = project.neo_version
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+repositories {
+    // Mods published on Modrinth
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+    // Mods published only on CurseForge
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'CurseMaven'
+                url = 'https://cursemaven.com'
+            }
+        }
+        filter {
+            includeGroup 'curse.maven'
+        }
+    }
+    // Sable Companion, the small library Sable carries inside its own jar
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'RyanHCode'
+                url = 'https://maven.ryanhcode.dev/releases'
+            }
+        }
+        filter {
+            includeGroup 'dev.ryanhcode.sable-companion'
+        }
+    }
+    // MixinSquared
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Bawnorton'
+                url = 'https://maven.bawnorton.com/releases'
+            }
+        }
+        filter {
+            includeGroup 'com.github.bawnorton.mixinsquared'
+        }
+    }
+}
+
+dependencies {
+    // The mods some fixes call directly. Compile-only: they are NOT packed into your jar,
+    // and none of them is needed when the game runs (a fix whose mod is missing is skipped).
+    // Modrinth versions are given by their id; the comment names the file.
+
+    // Sable 2.0.6 (sable-neoforge-1.21.1-2.0.6.jar)
+    compileOnly 'maven.modrinth:sable:fg9dTRz9'
+    // Sable Companion 1.6.0, the copy inside Sable 2.0.6 (META-INF/jarjar)
+    compileOnly 'dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:1.6.0'
+    // Create: Atmospherics 2.0.0 (create_atmospherics-2.0.0-oceans-e638ce3.jar)
+    compileOnly 'maven.modrinth:aeronautics-winds-and-weather:69W6RqG8'
+    // Distant Horizons 3.3.3 (DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar)
+    compileOnly 'maven.modrinth:distanthorizons:9w34y8ai'
+    // GraveStone Mod 1.0.40 (gravestone-neoforge-1.21.1-1.0.40.jar)
+    compileOnly 'maven.modrinth:gravestone-mod:rMGJpjaM'
+    // What Are They Up To (WATUT) 1.2.7 (watut-neoforge-1.21.0-1.2.7.jar)
+    compileOnly 'maven.modrinth:what-are-they-up-to:uWr2aTW9'
+    // GeckoLib 4.9.3 (geckolib-neoforge-1.21.1-4.9.3.jar)
+    compileOnly 'maven.modrinth:geckolib:Grwn5rUB'
+    // Immersive Portals for (Neo)Forge 6.0.7 (immersive_portals-6.0.7-all.jar)
+    compileOnly 'maven.modrinth:immersive-portals-neoforge:HbBv6YVB'
+    // Sable Waves 2.29.0 (sablewaves-2.29.0.jar), on CurseForge only: project 1634962, file 9262421
+    compileOnly 'curse.maven:sablewaves-1634962:9262421'
+    // MixinSquared 0.3.7-beta.1, for the class that skips stale add-on mixins
+    compileOnly 'com.github.bawnorton.mixinsquared:mixinsquared-common:0.3.7-beta.1'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes(
+            'Implementation-Title': mod_id,
+            'Implementation-Version': mod_version
+        )
+    }
+}
