@@ -37,7 +37,7 @@ Gameplay fixes:
   ground below (the same fix as dactyl's Gravestone and Sable Compatibility Patch, which takes over when installed).
 - Sable Waves' tide clock and almanac read Create: Atmospherics' tides.
 - Sable Waves and Create: Atmospherics skip land that is still being generated when they look for water, sea level,
-  weather and greenhouses around players and ships, so new land no longer makes the whole server stand still.
+  weather and greenhouses around players and ships, so these checks no longer make the whole server wait for it.
 - WATUT on moving ships: the effects around other players glide instead of jittering.
 - Held items own their keys: while you hold an item from TaCZ, LR Tactical, TaCZ Tactical Breaching, Mekanism,
   Mekanism Tools, ProjectE or Create Radar, a key that mod uses goes to it, not to other mods' actions on the same
@@ -46,6 +46,8 @@ Gameplay fixes:
   around ships). With Complementary's Colored Lighting on, Levitite casts its shadow again.
 - Create's moving parts on Sable ships stay visible under shader packs (next to Sable, Ocuwheel 1.0.2 is switched off;
   /ocuwheel enable turns it back on until the game restarts).
+- Weather Glass with Create: Atmospherics and Ars Nouveau: without a shader pack, the ground around you no longer turns
+  invisible when it rains or storms.
 - Immersive Portals: ships finish crossing a portal; Distant Horizons no longer rebuilds far terrain near portals.
 - Sable with SSRD (Separate Sable Render Distance), both on the server and in the player's game: ships stay visible as far
   as the player's SSRD distance reaches (at most 2048 blocks by default) instead of vanishing when the land under them
@@ -115,3 +117,6 @@ config = "gg_compat_irisveil.mixins.json"
 
 [[mixins]]
 config = "gg_compat_ships.mixins.json"
+
+[[mixins]]
+config = "gg_compat_weatherglass.mixins.json"

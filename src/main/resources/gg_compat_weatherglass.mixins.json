@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "gg.compat.weather2fix.mixin.weatherglass",
+  "plugin": "gg.compat.weather2fix.MixinGate",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "WeatherBehindPairMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -35,6 +35,9 @@ public class Weather2PortalFix {
       NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, FarShips::onServerStopping);
       NeoForge.EVENT_BUS.addListener(FarShips::onServerStopped);
     }
-    if (FMLEnvironment.dist.isClient()) gg.compat.weather2fix.addons.FlywheelWatch.init();
+    if (FMLEnvironment.dist.isClient()) {
+      gg.compat.weather2fix.addons.FlywheelWatch.init();
+      WeatherGlassDepth.init();
+    }
   }
 }

@@ -54,6 +54,7 @@ public final class MixinGate implements IMixinConfigPlugin {
       Map.entry("ShipListMixin", "sable+ssrd"),
       Map.entry("FarBlockEntitiesMixin", "sable+ssrd"),
       Map.entry("SubmarineListMixin", "sable+ssrd+create_submarine"),
+      Map.entry("WeatherBehindPairMixin", "weatherglass"),
       Map.entry("BreachingDistantShotMixin", "tacz_tactical_breaching"));
 
   @Override public void onLoad(String mixinPackage) {}
