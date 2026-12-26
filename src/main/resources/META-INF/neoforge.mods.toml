@@ -5,7 +5,7 @@ issueTrackerURL = "https://github.com/DilutedReality/Brass-and-Arcana-Compat/iss
 
 [[mods]]
 modId = "gg_compat_fixes"
-version = "2.7.2"
+version = "2.7.3"
 displayName = "Brass & Arcana: Compat Fixes"
 logoFile = "logo.png"
 displayURL = "https://github.com/DilutedReality/Brass-and-Arcana-Compat"
@@ -35,7 +35,9 @@ Gameplay fixes:
   caves below sea level are no longer treated as sea; a boat in a wave trough no longer gets underwater fog.
 - Gravestone: graves keep your full XP, and a player who dies on a Sable ship gets the grave on board, not on the
   ground below (the same fix as dactyl's Gravestone and Sable Compatibility Patch, which takes over when installed).
-- Sable Waves' tide clock and almanac read Create: Atmospherics' tides. Its open-water check upwind of each ship only reads chunks that are already loaded, so a ship near new land no longer hangs the server.
+- Sable Waves' tide clock and almanac read Create: Atmospherics' tides.
+- Sable Waves and Create: Atmospherics skip land that is still being generated when they look for water, sea level,
+  weather and greenhouses around players and ships, so new land no longer makes the whole server stand still.
 - WATUT on moving ships: the effects around other players glide instead of jittering.
 - Held items own their keys: while you hold an item from TaCZ, LR Tactical, TaCZ Tactical Breaching, Mekanism,
   Mekanism Tools, ProjectE or Create Radar, a key that mod uses goes to it, not to other mods' actions on the same
@@ -45,6 +47,10 @@ Gameplay fixes:
 - Create's moving parts on Sable ships stay visible under shader packs (next to Sable, Ocuwheel 1.0.2 is switched off;
   /ocuwheel enable turns it back on until the game restarts).
 - Immersive Portals: ships finish crossing a portal; Distant Horizons no longer rebuilds far terrain near portals.
+- Sable with SSRD (Separate Sable Render Distance), both on the server and in the player's game: ships stay visible as far
+  as the player's SSRD distance reaches (at most 2048 blocks by default) instead of vanishing when the land under them
+  unloads. A ship that is only seen from afar is paused. On ships more than 160 blocks away, small animated blocks (cogs,
+  shafts, chests, beds) are not drawn. Settings: config/gg_compat_fixes-common.toml; operators: /farships on, /farships off.
 '''
 
 [[mixins]]
@@ -106,3 +112,6 @@ config = "gg_compat_addons.mixins.json"
 
 [[mixins]]
 config = "gg_compat_irisveil.mixins.json"
+
+[[mixins]]
+config = "gg_compat_ships.mixins.json"

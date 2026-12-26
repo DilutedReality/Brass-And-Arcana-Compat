@@ -1,5 +1,6 @@
 package gg.compat.weather2fix.mixin.tides;
 
+import gg.compat.weather2fix.LoadedLand;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
@@ -24,7 +25,7 @@ public abstract class FetchSamplerLoadedOnlyMixin {
   @WrapOperation(method = "sample", at = @At(value = "INVOKE",
       target = "Lnet/minecraft/world/level/Level;getFluidState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;"))
   private static FluidState gg$onlyLoaded(Level level, BlockPos pos, Operation<FluidState> original) {
-    if (!level.hasChunkAt(pos)) return Fluids.EMPTY.defaultFluidState();
+    if (!LoadedLand.ready(level, pos)) return Fluids.EMPTY.defaultFluidState();
     return original.call(level, pos);
   }
 }

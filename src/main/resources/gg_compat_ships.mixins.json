@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "gg.compat.weather2fix.mixin.ships",
+  "plugin": "gg.compat.weather2fix.MixinGate",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["HoldingChunkMapAccess", "HoldingChunkMapMixin", "TicketManagerMixin", "PhysicsSystemMixin", "ServerSubLevelMixin",
+    "PausedLevelMixin", "PausedChunkSourceMixin", "ShipListMixin", "SubmarineListMixin"],
+  "client": ["FarBlockEntitiesMixin"],
+  "injectors": { "defaultRequire": 0 }
+}
