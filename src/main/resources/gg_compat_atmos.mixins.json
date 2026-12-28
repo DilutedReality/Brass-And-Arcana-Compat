@@ -5,7 +5,7 @@
   "plugin": "gg.compat.weather2fix.MixinGate",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["SeaContactFishingMixin", "ItemEntityCatchHomingMixin", "AtmosDryPocketMixin", "AtmosSeaLevelLoadedOnlyMixin",
-    "AtmosGreenhouseLoadedOnlyMixin", "AtmosPlayerAreaLoadedOnlyMixin", "AtmosSurfaceLoadedOnlyMixin", "AtmosBeachLoadedOnlyMixin"],
+    "AtmosGreenhouseLoadedOnlyMixin", "AtmosPlayerAreaLoadedOnlyMixin", "AtmosSurfaceLoadedOnlyMixin", "AtmosBeachLoadedOnlyMixin", "AtmosEndVoidMixin"],
   "client": ["AtmosCameraWaveFogMixin"],
   "injectors": { "defaultRequire": 0 }
 }

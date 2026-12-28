@@ -38,6 +38,7 @@ public final class MixinGate implements IMixinConfigPlugin {
       Map.entry("AtmosSurfaceLoadedOnlyMixin", "aeronauticswinds"),
       Map.entry("AtmosBeachLoadedOnlyMixin", "aeronauticswinds"),
       Map.entry("AtmosCameraWaveFogMixin", "aeronauticswinds"),
+      Map.entry("AtmosEndVoidMixin", "aeronauticswinds"),
       Map.entry("WatutParticleSmoothMixin", "watut"),
       Map.entry("GeckoLenientMolangMixin", "geckolib"),
       Map.entry("PncBeltWrenchMixin", "pneumaticcraft"),
@@ -57,7 +58,22 @@ public final class MixinGate implements IMixinConfigPlugin {
       Map.entry("WeatherBehindPairMixin", "weatherglass"),
       Map.entry("BreachingDistantShotMixin", "tacz_tactical_breaching"));
 
-  @Override public void onLoad(String mixinPackage) {}
+  private static boolean started;
+
+  /** Runs before the game reads options.txt and before mods read their settings: the moment to put kept settings back. */
+  @Override
+  public void onLoad(String mixinPackage) {
+    if (started) return; // one plugin object per mixin file
+    started = true;
+    try {
+      if (net.neoforged.fml.loading.FMLLoader.getDist().isClient()) {
+        gg.compat.weather2fix.kept.SettingsKeeper.onGameStart(
+            net.neoforged.fml.loading.FMLPaths.GAMEDIR.get(), net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get());
+      }
+    } catch (Throwable t) {
+      org.slf4j.LoggerFactory.getLogger("gg_compat_fixes").warn("Kept settings: not available: {}", t.toString());
+    }
+  }
 
   @Override
   public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {

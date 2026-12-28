@@ -5,7 +5,7 @@ issueTrackerURL = "https://github.com/DilutedReality/Brass-and-Arcana-Compat/iss
 
 [[mods]]
 modId = "gg_compat_fixes"
-version = "2.7.3"
+version = "2.7.4"
 displayName = "Brass & Arcana: Compat Fixes"
 logoFile = "logo.png"
 displayURL = "https://github.com/DilutedReality/Brass-and-Arcana-Compat"
@@ -53,6 +53,13 @@ Gameplay fixes:
   as the player's SSRD distance reaches (at most 2048 blocks by default) instead of vanishing when the land under them
   unloads. A ship that is only seen from afar is paused. On ships more than 160 blocks away, small animated blocks (cogs,
   shafts, chests, beds) are not drawn. Settings: config/gg_compat_fixes-common.toml; operators: /farships on, /farships off.
+- Create: Atmospherics' End rescue: a server can keep the End's void deadly (config/gg_compat_fixes-server.toml, off by default).
+
+Settings survive modpack updates: when an update replaces the config folder, the client settings you changed yourself (video,
+shaders, minimap, camera, JEI bookmarks and more) stay. Copies are kept in the folder kept-settings next
+to config; an empty file named off.txt in there switches this off. Pack makers: config/gg_compat_fixes/default-options.txt holds
+the options.txt lines a new game starts with; also ship config/gg_compat_fixes-kept-settings.txt with one word in it, so that
+the mod notices an update in every launcher.
 '''
 
 [[mixins]]

@@ -1,11 +1,12 @@
 package gg.compat.weather2fix.keys;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -35,26 +36,26 @@ public final class HeldItemKeys {
 
   private HeldItemKeys() {}
 
-  /** Called right after the game has handed a key press to every action on that key. */
-  public static void afterPress(InputConstants.Key key, boolean click) {
+  /**
+   * The actions a key press goes to. "given" is the game's own choice (it knows about Alt, Ctrl and Shift, so Alt+G only
+   * holds Alt+G actions); if an action of the held item's mod is among them, the other mods' actions are left out.
+   * Decided before the press is handed out: some actions (Mekanism's armour keys) act the moment they are told.
+   */
+  public static List<KeyMapping> receivers(List<KeyMapping> given) {
+    if (given.size() < 2) return given;
     Minecraft mc = Minecraft.getInstance();
-    if (mc.player == null || mc.screen != null || mc.options == null) return;
+    if (mc == null || mc.player == null || mc.screen != null) return given;
     ItemStack held = mc.player.getMainHandItem();
-    if (held.isEmpty()) return;
+    if (held.isEmpty()) return given;
     String[] owners = OWNERS.get(BuiltInRegistries.ITEM.getKey(held.getItem()).getNamespace());
-    if (owners == null) return;
-    KeyMapping[] all = mc.options.keyMappings;
+    if (owners == null) return given;
     boolean ownerOnKey = false;
-    for (KeyMapping km : all) {
-      if (owned(km, owners) && km.isActiveAndMatches(key)) { ownerOnKey = true; break; }
-    }
-    if (!ownerOnKey) return;
-    for (KeyMapping km : all) {
-      if (owned(km, owners) || km.getCategory().startsWith("key.categories.") || !km.isActiveAndMatches(key)) continue;
-      if (click) km.consumeClick(); else km.setDown(false);
-    }
+    for (KeyMapping km : given) if (km != null && owned(km, owners)) { ownerOnKey = true; break; }
+    if (!ownerOnKey) return given;
+    List<KeyMapping> out = new ArrayList<>(given.size());
+    for (KeyMapping km : given) if (km != null && (owned(km, owners) || km.getCategory().startsWith("key.categories."))) out.add(km);
+    return out;
   }
-
   private static boolean owned(KeyMapping km, String[] owners) {
     String name = km.getName();
     for (String prefix : owners) if (name.startsWith(prefix)) return true;
